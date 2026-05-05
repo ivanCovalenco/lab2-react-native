@@ -17,21 +17,20 @@ export default function NameScreen({ onStart, title }) {
 
   return (
     <View style={styles.container}>
-      <Text style={styles.title}>{title}</Text>
-      <Text style={styles.subtitle}>Introdu numele tău pentru a începe</Text>
+      <Text style={styles.title}>Let's find{'\n'}your favourite{'\n'}language!</Text>
+      <Text style={styles.subtitle}>But first, please tell me your name</Text>
       <TextInput
         style={styles.input}
-        placeholder="Numele tău"
-        placeholderTextColor="#888"
         value={name}
         onChangeText={setName}
         onSubmitEditing={start}
+        autoCapitalize="words"
       />
       <Pressable
         style={({ pressed }) => [styles.button, pressed && styles.buttonPressed]}
         onPress={start}
       >
-        <Text style={styles.buttonText}>Începe clasamentul</Text>
+        <Text style={styles.buttonText}>START</Text>
       </Pressable>
 
       {previous.length > 0 && (
@@ -54,37 +53,44 @@ export default function NameScreen({ onStart, title }) {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, padding: 24, justifyContent: 'center', backgroundColor: '#1e1e2e' },
-  title: { fontSize: 28, fontWeight: '800', color: '#fff', textAlign: 'center', marginBottom: 8 },
-  subtitle: { fontSize: 14, color: '#aaa', textAlign: 'center', marginBottom: 24 },
+  container: { flex: 1, padding: 28, justifyContent: 'center', backgroundColor: '#fce8c4' },
+  title: {
+    fontSize: 38,
+    fontWeight: '800',
+    color: '#5a3a1a',
+    textAlign: 'center',
+    marginBottom: 24,
+    lineHeight: 44,
+  },
+  subtitle: { fontSize: 16, color: '#5a3a1a', textAlign: 'center', marginBottom: 36 },
   input: {
-    backgroundColor: '#2a2a3e',
-    color: '#fff',
-    fontSize: 18,
-    paddingHorizontal: 16,
-    paddingVertical: 14,
-    borderRadius: 12,
-    marginBottom: 16,
-    borderWidth: 1,
-    borderColor: '#3a3a5e',
+    color: '#5a3a1a',
+    fontSize: 20,
+    paddingVertical: 8,
+    marginBottom: 24,
+    borderBottomWidth: 1,
+    borderBottomColor: '#5a3a1a',
+    textAlign: 'center',
+    alignSelf: 'center',
+    width: '60%',
   },
   button: {
-    backgroundColor: '#7c7cf0',
+    backgroundColor: '#2196F3',
     paddingVertical: 14,
-    borderRadius: 12,
+    borderRadius: 6,
     alignItems: 'center',
   },
-  buttonPressed: { backgroundColor: '#5a5acc' },
-  buttonText: { color: '#fff', fontSize: 16, fontWeight: '700' },
-  previous: { marginTop: 32, maxHeight: 240 },
-  previousTitle: { color: '#fff', fontSize: 16, fontWeight: '700', marginBottom: 8 },
+  buttonPressed: { backgroundColor: '#1976D2' },
+  buttonText: { color: '#fff', fontSize: 16, fontWeight: '700', letterSpacing: 2 },
+  previous: { marginTop: 32, maxHeight: 200 },
+  previousTitle: { color: '#5a3a1a', fontSize: 16, fontWeight: '700', marginBottom: 8 },
   userRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     paddingVertical: 8,
     borderBottomWidth: 1,
-    borderBottomColor: '#2a2a3e',
+    borderBottomColor: '#e0c890',
   },
-  userName: { color: '#fff', fontSize: 14 },
-  userPick: { color: '#7c7cf0', fontSize: 14, fontWeight: '600' },
+  userName: { color: '#5a3a1a', fontSize: 14 },
+  userPick: { color: '#2196F3', fontSize: 14, fontWeight: '600' },
 });

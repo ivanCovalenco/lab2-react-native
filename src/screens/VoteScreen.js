@@ -52,15 +52,15 @@ export default function VoteScreen({ items, onFinish }) {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, padding: 16, backgroundColor: '#1e1e2e' },
-  center: { flex: 1, justifyContent: 'center', alignItems: 'center', backgroundColor: '#1e1e2e' },
-  loading: { color: '#fff', fontSize: 18 },
+  container: { flex: 1, padding: 16, backgroundColor: '#fce8c4' },
+  center: { flex: 1, justifyContent: 'center', alignItems: 'center', backgroundColor: '#fce8c4' },
+  loading: { color: '#5a3a1a', fontSize: 18 },
   header: { alignItems: 'center', marginBottom: 16 },
-  user: { color: '#7c7cf0', fontSize: 14, fontWeight: '700' },
-  round: { color: '#fff', fontSize: 22, fontWeight: '800', marginTop: 4 },
-  progress: { color: '#aaa', fontSize: 13, marginTop: 2 },
-  question: { color: '#fff', fontSize: 18, textAlign: 'center', marginBottom: 16 },
+  user: { color: '#2196F3', fontSize: 14, fontWeight: '700' },
+  round: { color: '#5a3a1a', fontSize: 22, fontWeight: '800', marginTop: 4 },
+  progress: { color: '#7a5a3a', fontSize: 13, marginTop: 2 },
+  question: { color: '#5a3a1a', fontSize: 18, textAlign: 'center', marginBottom: 16, fontWeight: '600' },
   pair: { flex: 1, justifyContent: 'center' },
   vsContainer: { alignItems: 'center', marginVertical: 4 },
-  vs: { color: '#7c7cf0', fontSize: 22, fontWeight: '900' },
+  vs: { color: '#2196F3', fontSize: 22, fontWeight: '900' },
 });

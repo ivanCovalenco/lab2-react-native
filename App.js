@@ -14,7 +14,7 @@ export default function App() {
   return (
     <AppProvider>
       <SafeAreaView style={styles.safe}>
-        <StatusBar style="light" />
+        <StatusBar style="dark" />
         {stage === 'name' && (
           <NameScreen title={data.title} onStart={() => setStage('vote')} />
         )}
@@ -42,5 +42,5 @@ export default function App() {
 }
 
 const styles = StyleSheet.create({
-  safe: { flex: 1, backgroundColor: '#1e1e2e' },
+  safe: { flex: 1, backgroundColor: '#fce8c4' },
 });

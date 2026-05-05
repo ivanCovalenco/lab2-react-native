@@ -1,6 +1,7 @@
 import React from 'react';
 import { View, Text, Image, ScrollView, Pressable, StyleSheet, FlatList } from 'react-native';
 import { useApp } from '../context/AppContext';
+import getImage from '../imageMap';
 
 export default function ResultScreen({ result, onRestart }) {
   const { currentUser, users } = useApp();
@@ -11,7 +12,7 @@ export default function ResultScreen({ result, onRestart }) {
       <Text style={styles.user}>{currentUser}</Text>
       <Text style={styles.title}>🏆 Câștigător</Text>
       <View style={styles.winnerCard}>
-        <Image source={{ uri: winner.image }} style={styles.winnerImg} resizeMode="contain" />
+        <Image source={getImage(winner.image)} style={styles.winnerImg} resizeMode="contain" />
         <Text style={styles.winnerName}>{winner.name}</Text>
         <Text style={styles.winnerDesc}>{winner.description}</Text>
       </View>
@@ -20,7 +21,7 @@ export default function ResultScreen({ result, onRestart }) {
       {ranking.map((entry, idx) => (
         <View key={entry.item.id} style={styles.rankRow}>
           <Text style={styles.rankPos}>#{idx + 1}</Text>
-          <Image source={{ uri: entry.item.image }} style={styles.rankImg} resizeMode="contain" />
+          <Image source={getImage(entry.item.image)} style={styles.rankImg} resizeMode="contain" />
           <View style={{ flex: 1 }}>
             <Text style={styles.rankName}>{entry.item.name}</Text>
             <Text style={styles.rankSub}>Eliminat în runda {entry.round}</Text>
@@ -57,64 +58,66 @@ export default function ResultScreen({ result, onRestart }) {
         style={({ pressed }) => [styles.button, pressed && styles.buttonPressed]}
         onPress={onRestart}
       >
-        <Text style={styles.buttonText}>Începe din nou</Text>
+        <Text style={styles.buttonText}>RESTART</Text>
       </Pressable>
     </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#1e1e2e' },
+  container: { flex: 1, backgroundColor: '#fce8c4' },
   content: { padding: 20, paddingBottom: 40 },
-  user: { color: '#7c7cf0', fontSize: 14, fontWeight: '700', textAlign: 'center' },
-  title: { fontSize: 28, fontWeight: '800', color: '#fff', textAlign: 'center', marginVertical: 12 },
+  user: { color: '#2196F3', fontSize: 14, fontWeight: '700', textAlign: 'center' },
+  title: { fontSize: 28, fontWeight: '800', color: '#5a3a1a', textAlign: 'center', marginVertical: 12 },
   winnerCard: {
-    backgroundColor: '#2a2a3e',
+    backgroundColor: '#fff5e0',
     padding: 20,
     borderRadius: 16,
     alignItems: 'center',
     borderWidth: 2,
-    borderColor: '#ffd700',
+    borderColor: '#d4a017',
     marginBottom: 16,
   },
   winnerImg: { width: 120, height: 120, marginBottom: 12 },
-  winnerName: { color: '#ffd700', fontSize: 24, fontWeight: '800' },
-  winnerDesc: { color: '#ddd', fontSize: 14, textAlign: 'center', marginTop: 8 },
-  section: { color: '#fff', fontSize: 18, fontWeight: '700', marginTop: 20, marginBottom: 8 },
+  winnerName: { color: '#5a3a1a', fontSize: 24, fontWeight: '800' },
+  winnerDesc: { color: '#7a5a3a', fontSize: 14, textAlign: 'center', marginTop: 8 },
+  section: { color: '#5a3a1a', fontSize: 18, fontWeight: '700', marginTop: 20, marginBottom: 8 },
   rankRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#2a2a3e',
+    backgroundColor: '#fff5e0',
     padding: 10,
     borderRadius: 12,
     marginBottom: 6,
+    borderWidth: 1,
+    borderColor: '#e0c890',
   },
-  rankPos: { color: '#7c7cf0', fontSize: 18, fontWeight: '800', width: 36 },
+  rankPos: { color: '#2196F3', fontSize: 18, fontWeight: '800', width: 36 },
   rankImg: { width: 40, height: 40, marginRight: 12 },
-  rankName: { color: '#fff', fontSize: 16, fontWeight: '600' },
-  rankSub: { color: '#888', fontSize: 12 },
+  rankName: { color: '#5a3a1a', fontSize: 16, fontWeight: '600' },
+  rankSub: { color: '#9a7a5a', fontSize: 12 },
   histRow: { flexDirection: 'row', alignItems: 'center', paddingVertical: 6 },
-  histRound: { color: '#7c7cf0', fontWeight: '700', width: 32 },
-  histText: { color: '#fff', fontSize: 14 },
-  histWin: { fontWeight: '700', color: '#7c7cf0' },
-  histVs: { color: '#888' },
-  histLose: { color: '#aaa', textDecorationLine: 'line-through' },
+  histRound: { color: '#2196F3', fontWeight: '700', width: 32 },
+  histText: { color: '#5a3a1a', fontSize: 14 },
+  histWin: { fontWeight: '700', color: '#2196F3' },
+  histVs: { color: '#7a5a3a' },
+  histLose: { color: '#9a7a5a', textDecorationLine: 'line-through' },
   userRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     paddingVertical: 8,
     borderBottomWidth: 1,
-    borderBottomColor: '#2a2a3e',
+    borderBottomColor: '#e0c890',
   },
-  userName: { color: '#fff', fontSize: 14 },
-  userPick: { color: '#7c7cf0', fontSize: 14, fontWeight: '600' },
+  userName: { color: '#5a3a1a', fontSize: 14 },
+  userPick: { color: '#2196F3', fontSize: 14, fontWeight: '600' },
   button: {
-    backgroundColor: '#7c7cf0',
+    backgroundColor: '#2196F3',
     paddingVertical: 14,
-    borderRadius: 12,
+    borderRadius: 6,
     alignItems: 'center',
     marginTop: 24,
   },
-  buttonPressed: { backgroundColor: '#5a5acc' },
-  buttonText: { color: '#fff', fontSize: 16, fontWeight: '700' },
+  buttonPressed: { backgroundColor: '#1976D2' },
+  buttonText: { color: '#fff', fontSize: 16, fontWeight: '700', letterSpacing: 2 },
 });

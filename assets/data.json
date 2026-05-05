@@ -5,49 +5,49 @@
       "id": 1,
       "name": "JavaScript",
       "description": "Limbajul web prin excelență, rulează în browser și pe server (Node.js).",
-      "image": "https://upload.wikimedia.org/wikipedia/commons/6/6a/JavaScript-logo.png"
+      "image": "javascript"
     },
     {
       "id": 2,
       "name": "Python",
       "description": "Limbaj versatil, popular pentru data science, AI și scripting.",
-      "image": "https://upload.wikimedia.org/wikipedia/commons/c/c3/Python-logo-notext.svg"
+      "image": "python"
     },
     {
       "id": 3,
       "name": "TypeScript",
       "description": "JavaScript cu tipuri statice, dezvoltat de Microsoft.",
-      "image": "https://upload.wikimedia.org/wikipedia/commons/4/4c/Typescript_logo_2020.svg"
+      "image": "typescript"
     },
     {
       "id": 4,
       "name": "Rust",
       "description": "Limbaj de sistem axat pe siguranța memoriei și performanță.",
-      "image": "https://upload.wikimedia.org/wikipedia/commons/d/d5/Rust_programming_language_black_logo.svg"
+      "image": "rust"
     },
     {
       "id": 5,
       "name": "Go",
       "description": "Limbaj compilat, simplu și rapid, dezvoltat de Google.",
-      "image": "https://upload.wikimedia.org/wikipedia/commons/0/05/Go_Logo_Blue.svg"
+      "image": "go"
     },
     {
       "id": 6,
       "name": "C++",
       "description": "Limbaj de sistem cu performanță ridicată, OOP și template-uri.",
-      "image": "https://upload.wikimedia.org/wikipedia/commons/1/18/ISO_C%2B%2B_Logo.svg"
+      "image": "cpp"
     },
     {
       "id": 7,
       "name": "Java",
       "description": "Limbaj OOP portabil, folosit larg în întreprinderi și Android.",
-      "image": "https://upload.wikimedia.org/wikipedia/en/3/30/Java_programming_language_logo.svg"
+      "image": "java"
     },
     {
       "id": 8,
       "name": "Kotlin",
       "description": "Limbaj modern interoperabil cu Java, oficial pentru Android.",
-      "image": "https://upload.wikimedia.org/wikipedia/commons/0/06/Kotlin_Icon.png"
+      "image": "kotlin"
     }
   ]
 }
